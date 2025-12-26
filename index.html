@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>William 🖤</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:'Comic Sans MS', cursive, sans-serif;margin:0;padding:0;}
+
+body{
+  background: radial-gradient(circle at center, #a0d8f1, #111 95%);
+  color:#111;
+  text-align:center;
+  overflow-x:hidden;
+  position:relative;
+}
+
+h1,h2{
+  letter-spacing:1px;
+}
+
+.red{color:#c3002f;}
+
+button{
+  padding:14px 32px;
+  border:2px solid #c3002f;
+  background:transparent;
+  color:#111;
+  font-size:18px;
+  cursor:pointer;
+  margin:15px;
+  transition:.3s;
+  border-radius:20px;
+}
+button:hover{
+  background:#c3002f;
+  color:white;
+  transform:scale(1.05);
+}
+
+input{
+  padding:12px;
+  width:260px;
+  background:#a0d8f1;
+  border:2px solid #c3002f;
+  color:#111;
+  font-size:18px;
+  text-align:center;
+}
+
+.page{
+  display:none;
+  min-height:100vh;
+  padding:40px 20px;
+}
+.active{display:block;}
+
+.gift{
+  font-size:140px;
+  cursor:pointer;
+  filter:drop-shadow(0 0 20px #c3002f);
+  transition:transform 0.3s;
+}
+.gift:hover{transform:scale(1.2) rotate(10deg);}
+
+.heart{
+  position:fixed;
+  color:#c3002f;
+  font-size:26px;
+  pointer-events:none;
+}
+
+.cat{
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  font-size:70px;
+  cursor:pointer;
+}
+
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  top:-20px;
+  animation:fall 4s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(120vh) rotate(360deg);}
+}
+
+/* Letter Box - smaller but scrollable */
+.letter-box {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 25px;
+  background: #e0f7ff;
+  border: 3px solid #c3002f;
+  box-shadow: 0 0 35px rgba(195,0,47,0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.letter {
+  background: linear-gradient(180deg,#d0f0ff,#a0d8f1);
+  border-radius: 20px;
+  padding: 25px;
+  font-size: 19px;
+  line-height: 1.8;
+  height: 250px; /* smaller height */
+  overflow-y: auto; /* scrollable content */
+  text-align:left;
+  position:relative;
+  box-shadow: inset 0 0 15px rgba(255,0,50,0.3);
+}
+
+/* Scrollbar */
+.letter::-webkit-scrollbar {
+  width: 10px;
+}
+.letter::-webkit-scrollbar-track {
+  background: #a0d8f1;
+  border-radius: 10px;
+}
+.letter::-webkit-scrollbar-thumb {
+  background: #c3002f;
+  border-radius: 10px;
+}
+
+/* Photos Scroll */
+.photos-container{
+  overflow-x:auto;
+  white-space:nowrap;
+  padding:20px 0;
+  margin:20px auto;
+  max-width:95%;
+}
+.photos{
+  display:inline-flex;
+}
+.photos img{
+  height:220px;
+  margin-right:15px;
+  border:3px solid #111;
+  box-shadow:0 0 20px #000;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.photos img:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 25px #c3002f;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1 class="red">Baby</h1>
+  <h2>I Built This For You</h2>
+  <div class="gift" onclick="go(2)">🎁</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h2>Enter Access Code</h2>
+  <input id="pw" type="password" placeholder="Password">
+  <br><br>
+  <button onclick="check()">Unlock</button>
+  <p id="err" class="red"></p>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h1>A Letter Awaits</h1>
+  <button onclick="go(4)">Proceed</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <h2>you really want to read it?</h2>
+  <button onclick="go(5)">Read It</button>
+</div>
+
+<!-- PAGE 5 - Letter -->
+<div class="page">
+  <h1 class="red">💌 My Letter</h1>
+  <div class="letter-box">
+    <div class="letter" id="letter">
+      <p>Happy Birthday, my love, William ❤️</p>
+      <p>I don’t even know where to begin, because no words will ever feel enough when it comes to you.  
+      But I want you to read this slowly, because every single word here was written with my whole heart.</p>
+      <p>This letter isn’t just for your birthday.
+      It’s for every moment you’ve made my life brighter.
+      It’s for every laugh, every quiet moment, every memory we’ve shared, and every future moment I dream of with you.</p>
+      <p>William, loving you feels natural.
+      It feels safe.
+      It feels exciting.
+      It feels like home.</p>
+      <p>You are strong in ways you don’t even notice.
+      You carry so much, yet you still show kindness, patience, and care.
+      You protect without trying.
+      You love without forcing.
+      You exist in a way that makes my heart feel calm and wild at the same time.</p>
+      <p>There are days when life feels heavy, and even then, thinking of you makes it lighter.
+      Your voice, your presence, your name — they all bring comfort.
+      You make me feel understood.
+      You make me feel chosen.
+      You make me feel like I matter.</p>
+      <p>I love the way you are.
+      Not a perfect version.
+      Not a filtered version.
+      But YOU — exactly as you are.</p>
+      <p>I love your flaws just as much as your strengths.
+      I love the way you think.
+      I love the way you react to things.
+      I love the little habits you probably don’t even realize you have.
+      I love how being with you makes ordinary days feel special.</p>
+      <p>William, I admire you deeply.
+      I admire your mind.
+      Your heart.
+      Your determination.
+      Your ability to keep going even when things get tough.</p>
+      <p>And I want you to know something important:
+      I am proud of you.
+      So incredibly proud of the person you are and the person you are becoming.</p>
+      <p>No matter where life takes us, my love for you remains.
+      No distance, no challenge, no moment of doubt could ever erase what I feel.
+      I choose you — in the good days and the hard days.
+      I choose you when things are easy.
+      I choose you when things are messy.
+      I choose you every single day.</p>
+      <p>Thank you for existing.
+      Thank you for loving me.
+      Thank you for being my safe place.
+      Thank you for being my favorite person.</p>
+      <p>Happy Birthday, William.
+      This website, this letter, every detail here —
+      I made all of it for you.</p>
+      <p>I love you more than words can explain,
+      more than actions can show,
+      and more than time can measure.</p>
+      <p>Always yours,
+      Forever yours,
+      With all my heart ❤️</p>
+    </div>
+  </div>
+  <button onclick="go(6)">Our Memories 📸</button>
+</div>
+
+<!-- PAGE 6 - Photos -->
+<div class="page">
+  <h1>Memories</h1>
+  <div class="photos-container">
+    <div class="photos">
+      <img src="pic (1).jpg">
+      <img src="pic (2).jpg">
+      <img src="pic (3).jpg">
+      <img src="pic (4).jpg">
+      <img src="pic (5).jpg">
+      <img src="pic (6).jpg">
+      <img src="pic (7).jpg">
+      <img src="pic (8).jpg">
+      <img src="pic (9).jpg">
+      <img src="pic (10).jpg">
+    </div>
+  </div>
+  <button onclick="go(7)">Final Adventure 🎮</button>
+</div>
+
+<!-- PAGE 7 - Adventure Game -->
+<div class="page">
+  <h1 class="red">Adventure Game</h1>
+  <p>Collect <b>3 hearts</b> to win 🖤</p>
+  <canvas id="gameCanvas" width="400" height="400"></canvas>
+  <p id="gameMessage"></p>
+</div>
+
+<!-- PAGE 8 - Final Message -->
+<div class="page">
+  <h1 class="red">You Did It</h1>
+  <h2>That’s how strong you are</h2>
+  <p>William, I hope you felt how much love I put into this.</p>
+  <h2>I Love You 🖤</h2>
+  <button onclick="go(9)">Your Final Gift 🎁</button>
+</div>
+
+<!-- PAGE 9 - Final Gift -->
+<div class="page">
+  <h1 class="red">Your Final Gift</h1>
+  <div class="gift" onclick="showFinal()">🎁</div>
+  <div id="finalPhoto" style="margin-top:20px; display:none;">
+    <img src="last.jpg" style="max-width:90%; border:3px solid #c3002f; border-radius:20px; box-shadow:0 0 25px #c3002f;">
+  </div>
+</div>
+
+<div class="cat" onclick="secretCat()">🐱</div>
+
+<script>
+const pages=document.querySelectorAll('.page');
+let cur=0;
+const secret="william";
+const music=document.getElementById("music");
+
+/* Floating hearts - random all over the screen */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerText="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.top=Math.random()*100+"vh";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},400);
+
+function go(n){
+  pages[cur].classList.remove("active");
+  cur=n-1;
+  pages[cur].classList.add("active");
+  music.play();
+}
+
+function check(){
+  if(pw.value===secret) go(3);
+  else err.innerText="Access denied";
+}
+
+/* Adventure Game */
+const canvas=document.getElementById('gameCanvas');
+const ctx=canvas.getContext('2d');
+const tile=40;
+const mapSize=10;
+
+let player={x:0,y:0};
+let hearts=[];
+let collected=0;
+let gameActive=false;
+
+function startAdventure(){
+  gameActive=true;
+  collected=0;
+  player={x:0,y:0};
+  hearts=[];
+  for(let i=0;i<3;i++){
+    hearts.push({x:Math.floor(Math.random()*mapSize), y:Math.floor(Math.random()*mapSize)});
+  }
+  drawGame();
+  document.getElementById('gameMessage').innerText="Use arrow keys to move.";
+}
+
+function drawGame(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<mapSize;i++){
+    for(let j=0;j<mapSize;j++){
+      ctx.strokeStyle="#333";
+      ctx.strokeRect(i*tile,j*tile,tile,tile);
+    }
+  }
+  hearts.forEach(h=>{
+    ctx.fillStyle="#c3002f";
+    ctx.fillRect(h.x*tile+10,h.y*tile+10, tile-20, tile-20);
+  });
+  ctx.fillStyle="white";
+  ctx.fillRect(player.x*tile+10,player.y*tile+10,tile-20,tile-20);
+}
+
+document.addEventListener('keydown',e=>{
+  if(!gameActive) return;
+  let moved=false;
+  if(e.key==='ArrowUp' && player.y>0){player.y--; moved=true;}
+  if(e.key==='ArrowDown' && player.y<mapSize-1){player.y++; moved=true;}
+  if(e.key==='ArrowLeft' && player.x>0){player.x--; moved=true;}
+  if(e.key==='ArrowRight' && player.x<mapSize-1){player.x++; moved=true;}
+  if(moved){
+    collectHeart();
+    drawGame();
+  }
+});
+
+function collectHeart(){
+  for(let i=0;i<hearts.length;i++){
+    if(player.x===hearts[i].x && player.y===hearts[i].y){
+      hearts.splice(i,1);
+      collected++;
+      if(collected>=3) winAdventure();
+      break;
+    }
+  }
+}
+
+function winAdventure(){
+  gameActive=false;
+  document.getElementById('gameMessage').innerText="You collected all hearts! 🖤";
+  go(8);
+  for(let i=0;i<150;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=["#c3002f","#fff"][Math.floor(Math.random()*2)];
+    document.body.appendChild(c);
+  }
+}
+
+/* Secret cat easter egg */
+let clicks=0;
+function secretCat(){
+  clicks++;
+  if(clicks===5){
+    alert("Secret unlocked ❤️ You are deeply loved.");
+  }
+}
+
+function showFinal(){
+  document.getElementById('finalPhoto').style.display='block';
+}
+
+/* Automatically start adventure when page 7 is active */
+const observer = new MutationObserver(() => {
+  if(pages[6].classList.contains('active')) startAdventure();
+});
+observer.observe(pages[6], {attributes:true, attributeFilter:['class']});
+</script>
+
+</body>
+</html>
